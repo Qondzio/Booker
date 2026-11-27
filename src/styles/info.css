@@ -1,0 +1,47 @@
+.info{
+    display: flex;
+    flex-direction: column;
+    margin: 0 20%;
+}
+
+.info h2{
+    text-align: center;
+    font-size: 4em;
+    padding: 2% 0;
+}
+
+.info h5{
+    text-align: center;
+    font-size: 1.2em;
+    font-weight: 300;
+}
+
+.info-section{
+    display: flex;
+    margin-top: 3rem;
+    gap: 15px;
+}
+
+.info-section span{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    text-align: center;
+    width: 100%;
+}
+
+.info-section span h5{
+    font-size: 2.5rem;
+    font-weight: 500;
+}
+
+.info-section span p{
+    font-size: 1.2rem;
+    font-weight: 300;
+}
+
+.info-section img{
+    width: 40%;
+    height: auto;
+}
