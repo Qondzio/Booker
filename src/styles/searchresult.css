@@ -1,0 +1,68 @@
+#header{
+    background-color: black;
+    display: flex;
+    justify-content: space-between;
+    padding: 1% 20%;
+}
+
+#header h1{
+    color: white;
+    font-weight: 500;
+}
+
+#header button{
+    color: black;
+    background-color: white;
+    border: none;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-family: "Google Sans Flex", sans-serif;
+    padding: 0 15px;
+    transition: 0.2s;
+}
+
+#header button:hover{
+    cursor: pointer;
+    background-color: rgb(199, 199, 199);
+}
+
+.search-container{
+    padding: 1% 20%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.search-container h2{
+    font-weight: 400;
+    margin-bottom: 1rem;
+}
+
+.search-result{
+    display: flex;
+    gap: 20px;
+}
+
+.search-result:hover, #header h1:hover{
+    cursor: pointer;
+}
+
+.search-result img{
+    width: 40%;
+}
+
+.search-result span{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.search-result span h3{
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.search-result span p{
+    font-size: 0.9rem;
+    font-weight: 300;
+}
