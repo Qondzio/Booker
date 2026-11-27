@@ -1,0 +1,87 @@
+.login {
+    margin: auto auto;
+    display: flex;
+    min-width: 400px;
+    max-width: 500px;
+    border: 1px solid rgb(158, 158, 158);
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.login form{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+    padding: 1rem;
+}
+
+.login span{
+    display: flex;
+    flex-direction: column;
+}
+
+.login form label{
+    font-size: 1.2rem;
+    font-weight: 400;
+}
+
+.login form input{
+    border-radius: 5px;
+    outline: none;
+    border: 1px solid black;
+    font-size: 0.9rem;
+    font-weight: 300;
+    font-family: "Google Sans Flex", sans-serif;
+}
+
+#login-form, #login-form-disabled{
+    color: white;
+    background-color: black;
+    border: none;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-family: "Google Sans Flex", sans-serif;
+    transition: 0.2s;
+    margin: 0 auto 10px auto;
+    font-weight: 500;
+    padding: 5px 15px;
+}
+
+#login-form-disabled{
+    cursor: not-allowed;
+    opacity: 0.6;
+    background-color: rgb(43, 43, 43);
+}
+
+#login-form:hover{
+    background-color: rgb(46, 46, 46);
+    cursor: pointer;
+}
+
+.login span p{
+    text-align: center;
+    font-size: 0.8rem;
+    color: rgb(109, 109, 109);
+}
+
+.login span p:hover{
+    cursor: pointer;
+    color: rgb(61, 61, 61);
+}
+
+.errors{
+    display: flex;
+    flex-direction: column;
+}
+
+.errors .error-desc{
+    color: red;
+    text-align: left;
+}
+
+
+.email-sent{
+    padding: 1rem;
+    text-align: center;
+}
