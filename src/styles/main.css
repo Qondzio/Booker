@@ -2,6 +2,21 @@
     margin: 0;
 }
 
-h1,h2,h3,h4,p{
+body{
     font-family: "Google Sans Flex", sans-serif;
+}
+
+#root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+footer{
+    background-color: rgb(17, 17, 17);
+    text-align: center;
+    color: white;
+    padding: 10px 0;
+    margin-top: auto;
+    width: 100%;
 }
