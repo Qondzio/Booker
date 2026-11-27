@@ -10,6 +10,30 @@
     padding: 1% 20%;
 }
 
+.front header{
+    display: flex;
+    justify-content: space-between;
+}
+
+.front header #login{
+    color: black;
+    background-color: white;
+    border: none;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-family: "Google Sans Flex", sans-serif;
+    padding: 0 15px;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.front header #login:hover{
+    cursor: pointer;
+    background-color: rgb(199, 199, 199);
+}
+
 .front header h1{
     color: white;
     font-weight: 500;
@@ -58,4 +82,71 @@
     width: 24px;
     height: 24px;
     padding: 10px 15px;
+}
+
+.search #search-icon:hover{
+    cursor: pointer;
+}
+
+#user-avatar-logo{
+    background-color: white;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+}
+
+.profile-menu {
+    position: relative;
+    cursor: pointer;
+    display: flex;
+}
+
+.dropdown {
+    margin-top: 5px;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translate(-50%, -5px);
+    display: flex;
+    flex-direction: column;
+    min-width: 150px;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+.profile-menu:hover .dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+.dropdown button {
+    padding: 12px;
+    border: none;
+    background: white;
+    cursor: pointer;
+    text-align: center;
+    font-weight: 400;
+    font-family: "Google Sans Flex", sans-serif;
+}
+
+.dropdown button:hover {
+    background: #c5c5c5;
+}
+
+#logout{
+    background-color: rgb(255, 69, 69);
+}
+
+#logout:hover{
+    background-color: rgb(221, 35, 35);
+}
+
+.login-div{
+    display: flex;
 }
