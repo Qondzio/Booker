@@ -45,3 +45,31 @@ export function validateForm(
         ]
     };
 }
+
+
+export function validateNewPassword(
+    password: string,
+    repeatPassword: string
+) {
+    return {
+        password: [
+            password && password.length < 5
+                ? 'Password must contain at least 5 characters'
+                : '',
+            password && !/[A-Z]/.test(password)
+                ? 'Password must contain at least one capital letter'
+                : '',
+            password && !/[0-9]/.test(password)
+                ? 'Password must contain at least one number'
+                : ''
+        ],
+
+        repeatPassword: [
+            !repeatPassword
+                ? ''
+                : repeatPassword !== password
+                    ? 'Passwords do not match'
+                    : ''
+        ]
+    };
+}
