@@ -58,18 +58,20 @@ function Create() {
             return
         }
         else{
-
+            setEmailSended(true)
         }
 
     }
 
     return (
         <>
-            <div id='header' style={{justifyContent: 'center'}}>
-                <h1 onClick={()=> navigate('/')}>Booker</h1>
-            </div>
             <div className='login'>
-                {/* <form onSubmit={e => e.preventDefault()}>
+            {emailSended ? (
+                <div className="email-sent">
+                    <p>We've sent a verification link to your email address. Please check your inbox and click the link to verify your Booker account.</p>
+                </div>
+            ) : (
+                <form onSubmit={e => e.preventDefault()}>
                     <span>
                         <label htmlFor="name">Name</label>
                         <input
@@ -173,11 +175,10 @@ function Create() {
                             Already have an account
                         </p>
                     </span>
-                </form> */}
-                <div className="email-sent">
-                    <p>We've sent a verification link to your email address. Please check your inbox and click the link to verify your Booker account.</p>
-                </div>
-                <ToastContainer
+                </form>
+            )}
+            </div>
+            <ToastContainer
                     position="top-right"
                     autoClose={4000}
                     hideProgressBar={false}
@@ -190,7 +191,6 @@ function Create() {
                     theme="colored"
                     transition={Bounce}
                 />
-            </div>
         </>
     );
 }
