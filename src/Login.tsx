@@ -9,6 +9,7 @@ function Login(){
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [loadingIcon, setLoadingIcon] = useState(false);
+    const [verifiedError, setVerifiedError]=useState(false);
     
     
     const navigate=useNavigate();
@@ -42,6 +43,11 @@ function Login(){
 
         if(!req.ok){
             const data=await req.json()
+            if (data.code === 'EMAIL_NOT_VERIFIED') {
+                setVerifiedError(true);
+                setLoadingIcon(false);
+                return
+            }
             toast.error(data.message, {
                 style:{background: '#D60000'}
             });
@@ -56,30 +62,34 @@ function Login(){
 
     return(
         <>
-            <div id='header' style={{justifyContent: 'center'}}>
-                <h1 onClick={()=> navigate('/')}>Booker</h1>
-            </div>
             <div className='login'>
-            <form onSubmit={(e)=>e.preventDefault()}>
-                <span>
-                    <label htmlFor="email">Email</label>
-                    <input type="text" name='email' id='email' onChange={e=> setEmail(e.target.value)}/>
-                </span>
-                <span>
-                    <label htmlFor="password">Password</label>
-                    <input type="password" name='password' id='password' onChange={e=> setPassword(e.target.value)}/>
-                </span>
-                <span>
-                    <button id='login-form' onClick={()=>loginUser()} style={{width: 70, height:30}}>
-                        {loadingIcon ? (
-                            <img src={LoadingIcon} alt="loading-icon" width={19}/>
-                        ) : (
-                            'Login'
-                        )}
-                    </button>
-                    <p onClick={()=>navigate('/create')}>Don't have an account yet?</p>
-                </span>
-            </form>
+            {verifiedError ? (
+                <div className="email-sent">
+                    <p>Email address has not been verified. We just sent a new verification link on your email address. Please click on that link in order to verify your account.</p>
+                </div>
+            ) : (
+                <form onSubmit={(e)=>e.preventDefault()}>
+                    <span>
+                        <label htmlFor="email">Email</label>
+                        <input type="text" name='email' id='email' onChange={e=> setEmail(e.target.value)}/>
+                    </span>
+                    <span>
+                        <label htmlFor="password">Password</label>
+                        <input type="password" name='password' id='password' onChange={e=> setPassword(e.target.value)}/>
+                    </span>
+                    <span>
+                        <button id='login-form' onClick={()=>loginUser()} style={{width: 70, height:30}}>
+                            {loadingIcon ? (
+                                <img src={LoadingIcon} alt="loading-icon" width={19}/>
+                            ) : (
+                                'Login'
+                            )}
+                        </button>
+                        <p onClick={()=>navigate('/forgotPassword')}>Forgot password?</p>
+                        <p onClick={()=>navigate('/create')}>Don't have an account yet?</p>
+                    </span>
+                </form>
+            )}
             <ToastContainer
                 position="top-right"
                 autoClose={4000}
