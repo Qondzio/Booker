@@ -1,55 +1,93 @@
-import BackgroundImage from '/front-background.jpg'
-import './styles/front.css'
-import SearchIcon from './assets/search-icon.svg'
-import UserNoImage from '/user-no-image.png'
-import UserLogin from '/user-login.png'
-import { useNavigate } from 'react-router-dom'
-import { useContext } from 'react';
+import BackgroundImage from '/front-background.jpg';
+import './styles/front.css';
+import SearchIcon from './assets/search-icon.svg';
+import UserNoImage from '/user-no-image.png';
+import UserLogin from '/user-login.png';
+import { useNavigate } from 'react-router-dom';
+import { useContext, useState } from 'react';
 import UserContext from './UserContext';
 
-function Front(){
+function Front() {
+    const nav = useNavigate();
+    const context = useContext(UserContext);
+    const [search, setSearch] = useState('');
 
-    const nav=useNavigate();
-    const loggedIn=useContext(UserContext);
-
-    async function logoutUser(){
-        const req=await fetch('/api/logoutUser', {
+    async function logoutUser() {
+        const req = await fetch('/api/logoutUser', {
             method: 'POST'
         });
-        if(req.ok){
-            window.location.href='/';
+
+        if (req.ok) {
+            window.location.href = '/';
         }
     }
 
+    function searchBusiness() {
+        const searchTerm = search.trim();
+
+        if (!searchTerm) return;
+        
+        nav(`/search?q=${encodeURIComponent(searchTerm)}`);
+    }
+
     return (
-        <div className='front' style={{backgroundImage: ` url(${BackgroundImage})`}}>
-            <header>
+        <div className="front" style={{ backgroundImage: `url(${BackgroundImage})` }}>
+            <div className="header">
                 <h1>Booker</h1>
-                {loggedIn ? (
-                    <div className="profile-menu">
-                        <img src={UserNoImage} id="user-avatar-logo" alt="user-avatar-logo" />
+
+                {context.loggedIn ? (
+                    <div className="profile-menu" onClick={() => nav('/me')}>
+                        <img
+                            src={context.profile_image || UserNoImage}
+                            id="user-avatar-logo"
+                            alt="user-avatar-logo"
+                        />
+
                         <div className="dropdown">
-                            <button onClick={() => nav('/profile')}>My profile</button>
-                            <button onClick={() => logoutUser()} id="logout">Logout</button>
+                            <button onClick={() => nav('/me')}>
+                                My profile
+                            </button>
+
+                            <button
+                                onClick={e => {
+                                    e.stopPropagation();
+                                    logoutUser();
+                                }}
+                                id="logout"
+                            >
+                                Logout
+                            </button>
                         </div>
                     </div>
                 ) : (
-                        <button id="login" onClick={() => nav('/login')}>
-                            <img src={UserLogin} alt="user-no-avatar" width={18} />
-                            Login
-                        </button>
+                    <button id="login" onClick={() => nav('/login')}>
+                        <img src={UserLogin} alt="user-no-avatar" width={18} />
+                        Login
+                    </button>
                 )}
-            </header>
-            <div className='search'>
+            </div>
+
+            <div className="search">
                 <h2>Find your favourite barber</h2>
                 <h4>Type location or name</h4>
-                <form action="" onSubmit={e=>e.preventDefault()}>
-                    <img src={SearchIcon} alt="search-icon" id='search-icon' />
-                    <input type="text" size={40}/>
+
+                <form onSubmit={e => {
+                    e.preventDefault();
+                    searchBusiness();
+                }}>
+                    <img src={SearchIcon} alt="search-icon" id="search-icon" />
+
+                    <input
+                        type="text"
+                        size={40}
+                        value={search}
+                        onChange={e => setSearch(e.target.value)}
+                        placeholder="Search by business name or location"
+                    />
                 </form>
             </div>
         </div>
-    )
+    );
 }
 
-export default Front
+export default Front;
