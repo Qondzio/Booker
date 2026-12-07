@@ -10,12 +10,12 @@
     padding: 1% 20%;
 }
 
-.front header{
+.front .header{
     display: flex;
     justify-content: space-between;
 }
 
-.front header #login{
+.front .header #login{
     color: black;
     background-color: white;
     border: none;
@@ -29,12 +29,12 @@
     gap: 10px;
 }
 
-.front header #login:hover{
+.front .header #login:hover{
     cursor: pointer;
     background-color: rgb(199, 199, 199);
 }
 
-.front header h1{
+.front .header h1{
     color: white;
     font-weight: 500;
 }
@@ -93,6 +93,8 @@
     border-radius: 50%;
     width: 40px;
     height: 40px;
+    object-fit: cover;
+    object-position: center;
 }
 
 .profile-menu {

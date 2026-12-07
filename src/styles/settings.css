@@ -1,0 +1,96 @@
+
+.settings {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+.settings-content {
+    width: 100%;
+    max-width: 450px;
+    padding: 35px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+}
+
+.settings-content h2 {
+    margin: 0 0 30px;
+    font-size: 26px;
+    font-weight: 600;
+    color: #111;
+}
+
+.settings-content form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.settings-content h3 {
+    margin: 0 0 12px;
+    font-size: 19px;
+    font-weight: 500;
+    color: #222;
+}
+
+.settings-content label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+.settings-content input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    box-sizing: border-box;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.settings-content input:focus {
+    border-color: #222;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.08);
+}
+
+.settings-content input::placeholder {
+    color: #999;
+}
+
+.settings-content button {
+    margin-top: 15px;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    background-color: #111;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    height: 43px;
+}
+
+.settings-content button:hover {
+    background-color: #333;
+}
+.settings-content button:disabled {
+    background-color: #777;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#save-data{
+    background-color: rgb(3, 189, 3);
+}
+
+#save-data:hover{
+    background-color: rgb(2, 151, 2);
+}
