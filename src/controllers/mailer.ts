@@ -52,4 +52,39 @@ async function sendResetPasswordEmail(email: string, token: string) {
     });
 }
 
-export default {sendVerificationEmail, sendResetPasswordEmail}
+
+async function sendAppointmentConfirmationEmail(
+    email: string,
+    customerName: string,
+    businessName: string,
+    serviceName: string,
+    employeeName: string,
+    date: string,
+    startTime: string,
+    endTime: string,
+    price: number
+) {
+    await transporter.sendMail({
+        from: process.env.EMAIL_ID,
+        to: email,
+        subject: 'Booker - Appointment confirmation',
+        html: `
+            <h2>Your appointment is confirmed!</h2>
+            <p>Hello ${customerName},</p>
+            <p>Your appointment has been successfully booked.</p>
+
+            <h3>Appointment details</h3>
+            <p><strong>Business:</strong> ${businessName}</p>
+            <p><strong>Service:</strong> ${serviceName}</p>
+            <p><strong>Employee:</strong> ${employeeName}</p>
+            <p><strong>Date:</strong> ${date}</p>
+            <p><strong>Time:</strong> ${startTime} - ${endTime}</p>
+            <p><strong>Price:</strong> ${price}</p>
+
+            <p>Thank you for booking with Booker!</p>
+        `
+    });
+}
+
+
+export default {sendVerificationEmail, sendResetPasswordEmail, sendAppointmentConfirmationEmail}
