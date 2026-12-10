@@ -1,9 +1,28 @@
+
 import { useState } from 'react';
 import type { ChangeEvent } from 'react';
 import { toast, ToastContainer, Bounce } from 'react-toastify';
-import type { Service, Employee } from './types/types';
-import './styles/create-business.css'
+import type { Service, CreateEmployee } from './types/types';
+import './styles/create-business.css';
 import LoadingIcon from '/loading-icon.svg';
+
+const weekdays = [
+    { dayOfWeek: 1, label: 'Monday' },
+    { dayOfWeek: 2, label: 'Tuesday' },
+    { dayOfWeek: 3, label: 'Wednesday' },
+    { dayOfWeek: 4, label: 'Thursday' },
+    { dayOfWeek: 5, label: 'Friday' },
+    { dayOfWeek: 6, label: 'Saturday' },
+    { dayOfWeek: 0, label: 'Sunday' }
+];
+
+type BusinessWorkingDay = {
+    dayOfWeek: number;
+    label: string;
+    enabled: boolean;
+    startTime: string;
+    endTime: string;
+};
 
 function CreateBusiness() {
     const [businessName, setBusinessName] = useState('');
@@ -11,11 +30,16 @@ function CreateBusiness() {
     const [city, setCity] = useState('');
     const [logo, setLogo] = useState<File | null>(null);
     const [logoPreview, setLogoPreview] = useState('');
-    const [employees, setEmployees] = useState<Employee[]>([]);
+    const [employees, setEmployees] = useState<CreateEmployee[]>([]);
     const [services, setServices] = useState<Service[]>([]);
-    const [bufferMinutes, setBufferMinutes] = useState(0);
-    const [openTime, setOpenTime] = useState('09:00');
-    const [closeTime, setCloseTime] = useState('17:00');
+    const [businessWorkingHours, setBusinessWorkingHours] = useState<BusinessWorkingDay[]>(
+        weekdays.map(day => ({
+            ...day,
+            enabled: day.dayOfWeek >= 1 && day.dayOfWeek <= 5,
+            startTime: '09:00',
+            endTime: '17:00'
+        }))
+    );
     const [loading, setLoading] = useState(false);
 
     function handleLogoChange(e: ChangeEvent<HTMLInputElement>) {
@@ -37,19 +61,88 @@ function CreateBusiness() {
         setLogoPreview(URL.createObjectURL(file));
     }
 
+    function updateBusinessWorkingHours(
+        dayOfWeek: number,
+        field: 'enabled' | 'startTime' | 'endTime',
+        value: boolean | string
+    ) {
+        setBusinessWorkingHours(prev =>
+            prev.map(day =>
+                day.dayOfWeek === dayOfWeek
+                    ? { ...day, [field]: value }
+                    : day
+            )
+        );
+    }
+
     function addEmployee() {
-        setEmployees(prev => [...prev, { name: '', email: '' }]);
+        setEmployees(prev => [
+            ...prev,
+            {
+                name: '',
+                email: '',
+                serviceIndexes: [],
+                workingHours: weekdays.map(day => ({
+                    ...day,
+                    enabled: false,
+                    startTime: '09:00',
+                    endTime: '17:00'
+                }))
+            }
+        ]);
     }
 
     function updateEmployee(
         index: number,
-        field: keyof Employee,
+        field: 'name' | 'email',
         value: string
     ) {
         setEmployees(prev =>
             prev.map((employee, i) =>
                 i === index ? { ...employee, [field]: value } : employee
             )
+        );
+    }
+
+    function updateEmployeeWorkingHours(
+        employeeIndex: number,
+        dayOfWeek: number,
+        field: 'enabled' | 'startTime' | 'endTime',
+        value: boolean | string
+    ) {
+        setEmployees(prev =>
+            prev.map((employee, index) =>
+                index === employeeIndex
+                    ? {
+                        ...employee,
+                        workingHours: employee.workingHours.map(day =>
+                            day.dayOfWeek === dayOfWeek
+                                ? { ...day, [field]: value }
+                                : day
+                        )
+                    }
+                    : employee
+            )
+        );
+    }
+
+    function toggleEmployeeService(
+        employeeIndex: number,
+        serviceIndex: number
+    ) {
+        setEmployees(prev =>
+            prev.map((employee, i) => {
+                if (i !== employeeIndex) return employee;
+
+                const selected = employee.serviceIndexes.includes(serviceIndex);
+
+                return {
+                    ...employee,
+                    serviceIndexes: selected
+                        ? employee.serviceIndexes.filter(index => index !== serviceIndex)
+                        : [...employee.serviceIndexes, serviceIndex]
+                };
+            })
         );
     }
 
@@ -78,6 +171,17 @@ function CreateBusiness() {
 
     function removeService(index: number) {
         setServices(prev => prev.filter((_, i) => i !== index));
+
+        setEmployees(prev =>
+            prev.map(employee => ({
+                ...employee,
+                serviceIndexes: employee.serviceIndexes
+                    .filter(serviceIndex => serviceIndex !== index)
+                    .map(serviceIndex =>
+                        serviceIndex > index ? serviceIndex - 1 : serviceIndex
+                    )
+            }))
+        );
     }
 
     async function createBusiness() {
@@ -86,13 +190,36 @@ function CreateBusiness() {
             return;
         }
 
-        if (openTime >= closeTime) {
-            toast.error('Closing time must be later than opening time.');
+        if (!businessWorkingHours.some(day => day.enabled)) {
+            toast.error('Please select at least one business working day.');
+            return;
+        }
+
+        if (businessWorkingHours.some(day =>
+            day.enabled && day.startTime >= day.endTime
+        )) {
+            toast.error('Business closing times must be later than opening times.');
             return;
         }
 
         if (employees.some(employee => !employee.name.trim())) {
             toast.error('Please enter a name for every employee.');
+            return;
+        }
+
+        if (employees.some(employee =>
+            !employee.workingHours.some(day => day.enabled)
+        )) {
+            toast.error('Please select at least one working day for every employee.');
+            return;
+        }
+
+        if (employees.some(employee =>
+            employee.workingHours.some(day =>
+                day.enabled && day.startTime >= day.endTime
+            )
+        )) {
+            toast.error('Employee closing times must be later than opening times.');
             return;
         }
 
@@ -112,20 +239,34 @@ function CreateBusiness() {
             return;
         }
 
-        if (bufferMinutes < 0 || !Number.isInteger(bufferMinutes)) {
-            toast.error('Please enter a valid time between appointments.');
-            return;
-        }
-
         const formData = new FormData();
 
         formData.append('name', businessName.trim());
         formData.append('address', address.trim());
         formData.append('city', city.trim());
-        formData.append('open_time', openTime);
-        formData.append('close_time', closeTime);
-        formData.append('buffer_minutes', String(bufferMinutes));
-        formData.append('employees', JSON.stringify(employees));
+
+        formData.append('businessWorkingHours', JSON.stringify(
+            businessWorkingHours.map(day => ({
+                dayOfWeek: day.dayOfWeek,
+                isOpen: day.enabled,
+                openTime: day.enabled ? day.startTime : null,
+                closeTime: day.enabled ? day.endTime : null
+            }))
+        ));
+
+        formData.append('employees', JSON.stringify(
+            employees.map(employee => ({
+                ...employee,
+                workingHours: employee.workingHours
+                    .filter(day => day.enabled)
+                    .map(({ dayOfWeek, startTime, endTime }) => ({
+                        dayOfWeek,
+                        startTime,
+                        endTime
+                    }))
+            }))
+        ));
+
         formData.append('services', JSON.stringify(services));
 
         if (logo) {
@@ -147,11 +288,13 @@ function CreateBusiness() {
                 toast.error(data.message || 'Could not create business.');
                 return;
             }
+
+            window.location.href = '/business/dashboard';
         } catch (error) {
             console.error('Error creating business:', error);
             toast.error('Something went wrong.');
         } finally {
-            window.location.href='/business/dashboard'
+            setLoading(false);
         }
     }
 
@@ -159,7 +302,7 @@ function CreateBusiness() {
         <div className="create-business">
             <form
                 className="create-business-content"
-                onSubmit={async (e) => {
+                onSubmit={async e => {
                     e.preventDefault();
                     await createBusiness();
                 }}
@@ -216,66 +359,58 @@ function CreateBusiness() {
                 <section>
                     <h3>Business opening hours</h3>
 
-                    <label htmlFor="openTime">Opening time</label>
-                    <input
-                        type="time"
-                        id="openTime"
-                        value={openTime}
-                        onChange={e => setOpenTime(e.target.value)}
-                        required
-                    />
+                    <div className="working-days">
+                        {businessWorkingHours.map(day => (
+                            <div className="working-day" key={day.dayOfWeek}>
+                                <label className="working-day-checkbox">
+                                    <input
+                                        type="checkbox"
+                                        checked={day.enabled}
+                                        onChange={e =>
+                                            updateBusinessWorkingHours(
+                                                day.dayOfWeek,
+                                                'enabled',
+                                                e.target.checked
+                                            )
+                                        }
+                                    />
+                                    {day.label}
+                                </label>
 
-                    <label htmlFor="closeTime">Closing time</label>
-                    <input
-                        type="time"
-                        id="closeTime"
-                        value={closeTime}
-                        onChange={e => setCloseTime(e.target.value)}
-                        required
-                    />
-                </section>
+                                {day.enabled ? (
+                                    <div className="working-day-times">
+                                        <input
+                                            type="time"
+                                            value={day.startTime}
+                                            onChange={e =>
+                                                updateBusinessWorkingHours(
+                                                    day.dayOfWeek,
+                                                    'startTime',
+                                                    e.target.value
+                                                )
+                                            }
+                                        />
 
-                <section>
-                    <h3>Employees</h3>
+                                        <span>to</span>
 
-                    {employees.map((employee, index) => (
-                        <div className="business-item" key={index}>
-                            <label>Name</label>
-                            <input
-                                type="text"
-                                value={employee.name}
-                                onChange={e =>
-                                    updateEmployee(index, 'name', e.target.value)
-                                }
-                                required
-                            />
-
-                            <label>Email</label>
-                            <input
-                                type="email"
-                                value={employee.email}
-                                onChange={e =>
-                                    updateEmployee(index, 'email', e.target.value)
-                                }
-                            />
-
-                            <button
-                                type="button"
-                                className="remove-item"
-                                onClick={() => removeEmployee(index)}
-                            >
-                                Remove employee
-                            </button>
-                        </div>
-                    ))}
-
-                    <button
-                        type="button"
-                        className="add-item"
-                        onClick={addEmployee}
-                    >
-                        + Add employee
-                    </button>
+                                        <input
+                                            type="time"
+                                            value={day.endTime}
+                                            onChange={e =>
+                                                updateBusinessWorkingHours(
+                                                    day.dayOfWeek,
+                                                    'endTime',
+                                                    e.target.value
+                                                )
+                                            }
+                                        />
+                                    </div>
+                                ) : (
+                                    <span>Closed</span>
+                                )}
+                            </div>
+                        ))}
+                    </div>
                 </section>
 
                 <section>
@@ -337,25 +472,152 @@ function CreateBusiness() {
                 </section>
 
                 <section>
-                    <h3>Appointment settings</h3>
+                    <h3>Employees</h3>
 
-                    <label htmlFor="bufferMinutes">
-                        Time between appointments (minutes)
-                    </label>
+                    {employees.map((employee, index) => (
+                        <div className="business-item" key={index}>
+                            <label>Name</label>
+                            <input
+                                type="text"
+                                value={employee.name}
+                                onChange={e =>
+                                    updateEmployee(index, 'name', e.target.value)
+                                }
+                                required
+                            />
 
-                    <input
-                        type="number"
-                        id="bufferMinutes"
-                        min="0"
-                        step="1"
-                        value={bufferMinutes}
-                        onChange={e => setBufferMinutes(Number(e.target.value))}
-                    />
+                            <label>Email</label>
+                            <input
+                                type="email"
+                                value={employee.email}
+                                onChange={e =>
+                                    updateEmployee(index, 'email', e.target.value)
+                                }
+                            />
 
-                    <p className="field-description">
-                        This is the break between appointments to give employees
-                        time to prepare for the next customer.
-                    </p>
+                            <label>Working days and hours</label>
+
+                            <div className="working-days">
+                                {employee.workingHours.map(day => (
+                                    <div className="working-day" key={day.dayOfWeek}>
+                                        <label className="working-day-checkbox">
+                                            <input
+                                                type="checkbox"
+                                                checked={day.enabled}
+                                                onChange={e =>
+                                                    updateEmployeeWorkingHours(
+                                                        index,
+                                                        day.dayOfWeek,
+                                                        'enabled',
+                                                        e.target.checked
+                                                    )
+                                                }
+                                            />
+                                            {day.label}
+                                        </label>
+
+                                        {day.enabled && (
+                                            <div className="working-day-times">
+                                                <input
+                                                    type="time"
+                                                    value={day.startTime}
+                                                    onChange={e =>
+                                                        updateEmployeeWorkingHours(
+                                                            index,
+                                                            day.dayOfWeek,
+                                                            'startTime',
+                                                            e.target.value
+                                                        )
+                                                    }
+                                                />
+
+                                                <span>to</span>
+
+                                                <input
+                                                    type="time"
+                                                    value={day.endTime}
+                                                    onChange={e =>
+                                                        updateEmployeeWorkingHours(
+                                                            index,
+                                                            day.dayOfWeek,
+                                                            'endTime',
+                                                            e.target.value
+                                                        )
+                                                    }
+                                                />
+                                            </div>
+                                        )}
+                                    </div>
+                                ))}
+                            </div>
+
+                            <label>Services this employee can perform</label>
+
+                            {services.length === 0 ? (
+                                <p className="field-description">
+                                    Add services first to assign them to this employee.
+                                </p>
+                            ) : (
+                                <div className="employee-services">
+                                    <label className="employee-service-option employee-service-all">
+                                        <input
+                                            type="checkbox"
+                                            checked={employee.serviceIndexes.length === services.length}
+                                            onChange={e =>
+                                                setEmployees(prev =>
+                                                    prev.map((item, i) =>
+                                                        i === index
+                                                            ? {
+                                                                ...item,
+                                                                serviceIndexes: e.target.checked
+                                                                    ? services.map((_, serviceIndex) => serviceIndex)
+                                                                    : []
+                                                            }
+                                                            : item
+                                                    )
+                                                )
+                                            }
+                                        />
+                                        All services
+                                    </label>
+
+                                    <div className="employee-services-divider"></div>
+
+                                    {services.map((service, serviceIndex) => (
+                                        <label
+                                            className="employee-service-option"
+                                            key={serviceIndex}
+                                        >
+                                            <input
+                                                type="checkbox"
+                                                checked={employee.serviceIndexes.includes(serviceIndex)}
+                                                onChange={() =>
+                                                    toggleEmployeeService(index, serviceIndex)
+                                                }
+                                            />
+                                            {service.name || `Service ${serviceIndex + 1}`}
+                                        </label>
+                                    ))}
+                                </div>
+                            )}
+
+                            <button
+                                type="button"
+                                className="remove-item"
+                                onClick={() => removeEmployee(index)}
+                            >
+                                Remove employee
+                            </button>
+                        </div>
+                    ))}
+
+                    <button
+                        type="button"
+                        className="add-item"
+                        onClick={addEmployee}
+                    >
+                        + Add employee
+                    </button>
                 </section>
 
                 <button
