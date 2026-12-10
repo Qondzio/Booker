@@ -10,13 +10,18 @@ import { useEffect, useState } from 'react'
 import UserContext from './UserContext';
 import VerifyEmail  from './VerifyEmail.tsx';
 import Me from './Me.tsx'
-import Sidebar from './Sidebar.tsx'
 import Header from './Header.tsx'
 import Settings from './Settings.tsx'
-import ForgotPassword from './ForgotPassword.tsx'
-import ResetPassword from './ResetPassword.tsx'
 import CreateBusiness from './CreateBusiness.tsx'
 import BusinessDashboard from './BusinessDashboard.tsx'
+import BusinessEmployees from './BusinessEmployees.tsx'
+import UserLayout from './ProfileLayout.tsx';
+import OrderBooking from './OrderBooking.tsx';
+import AddEmployee from './AddEmployee.tsx'
+import EditEmployee from './EditEmployee.tsx'
+import BusinessServices from './BusinessServices.tsx'
+import BusinessWorkingHours from './BusinessWorkingHours.tsx'
+import ConfirmBooking from './ConfirmBooking.tsx'
 
 function App() {
 
@@ -108,79 +113,66 @@ function App() {
       )
     },
     {
-    path: '/me',
-    element: (
-        <div className="page">
-            <Header />
-
-            <div className="page-layout">
-                <Sidebar />
-                <Me />
-            </div>
-
-            <Footer />
-        </div>
-        )
-    },
-    {
-      path: '/settings',
+      path: '/business/:id',
       element: (
-        <>
-          <Header/>
-          <div className="page-layout">
-            <Sidebar/>
-            <Settings/>
-          </div>
-          <Footer/>
-        </>
+          <>
+              <Header />
+              <OrderBooking />
+              <Footer />
+          </>
       )
     },
     {
-      path: '/forgotPassword',
+      path: '/confirmBooking',
       element: (
-        <>
-          <Header/>
-          <ForgotPassword/>
-          <Footer/>
-        </>
+          <>
+              <Header />
+              <ConfirmBooking />
+              <Footer />
+          </>
       )
     },
     {
-      path: '/resetPassword/:token',
-      element: (
-        <>
-          <Header/>
-          <ResetPassword/>
-          <Footer/>
-        </>
-      )
-    },
-    {
-      path: '/create-business',
-      element: (
-        <>
-          <Header/>
-          <div className="page-layout">
-            <Sidebar/>
-            <CreateBusiness/>
-          </div>
-          <Footer/>
-        </>
-      )
-    },
-    {
-      path: '/business/dashboard',
-      element: (
-        <>
-          <Header/>
-          <div className="page-layout">
-            <Sidebar/>
-            <BusinessDashboard/>
-          </div>
-          <Footer/>
-        </>
-      )
-    }
+    element: <UserLayout />,
+    children: [
+        {
+            path: '/me',
+            element: <Me />
+        },
+        {
+            path: '/settings',
+            element: <Settings />
+        },
+        {
+            path: '/create-business',
+            element: <CreateBusiness />
+        },
+        {
+            path: '/business/dashboard',
+            element: <BusinessDashboard />
+        },
+        {
+            path: '/business/employees',
+            element: <BusinessEmployees />
+        },
+        {
+            path: '/business/add-employee',
+            element: <AddEmployee />
+        },
+        {
+          path: 'business/edit-employee/:id',
+          element: <EditEmployee />
+        },
+        {
+          path: '/business/services',
+          element: <BusinessServices/>
+        },
+        {
+          path: '/business/working-hours',
+          element: <BusinessWorkingHours/>
+        },
+    ]
+},
   ]);
   
   return (
