@@ -1,0 +1,169 @@
+
+.business-working-hours {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+.business-working-hours-content {
+    width: 100%;
+    max-width: 600px;
+    padding: 35px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+}
+
+.business-working-hours-content h2 {
+    margin: 0 0 8px;
+    font-size: 26px;
+    font-weight: 600;
+    color: #111;
+}
+
+.business-working-hours-content > p {
+    margin: 0 0 30px;
+    font-size: 14px;
+    color: #666;
+}
+
+.working-hours-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.working-hours-item {
+    padding: 16px;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.working-hours-day {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.working-hours-day h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #222;
+}
+
+.working-hours-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+    cursor: pointer;
+}
+
+.working-hours-toggle input {
+    width: 16px;
+    height: 16px;
+    accent-color: #111;
+    cursor: pointer;
+}
+
+.working-hours-times {
+    display: flex;
+    gap: 15px;
+    margin-top: 16px;
+}
+
+.working-hours-times > div {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.working-hours-times label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #444;
+}
+
+.working-hours-times input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    box-sizing: border-box;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.working-hours-times input:focus {
+    border-color: #222;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.08);
+}
+
+.save-working-hours-button,
+.back-to-dashboard-button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    background: #111;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.save-working-hours-button {
+    margin-top: 20px;
+}
+
+.back-to-dashboard-button {
+    margin-top: 15px;
+}
+
+.save-working-hours-button:hover,
+.back-to-dashboard-button:hover {
+    background: #333;
+    transform: translateY(-2px);
+}
+
+.save-working-hours-button:active,
+.back-to-dashboard-button:active {
+    transform: translateY(0);
+}
+
+.save-working-hours-button:disabled {
+    background: #777;
+    cursor: not-allowed;
+    transform: none;
+}
+
+@media (max-width: 550px) {
+    .business-working-hours {
+        padding: 25px 12px;
+    }
+
+    .business-working-hours-content {
+        padding: 25px 18px;
+    }
+
+    .working-hours-item {
+        padding: 13px;
+    }
+
+    .working-hours-times {
+        gap: 10px;
+    }
+}

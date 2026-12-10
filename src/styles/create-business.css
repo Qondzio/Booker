@@ -10,19 +10,16 @@
 
 .create-business-content {
     width: 100%;
-    max-width: 550px;
+    max-width: 650px;
     padding: 35px;
-    background-color: white;
+    background: white;
     border-radius: 12px;
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
     box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
 }
 
 .create-business-content h2 {
-    margin: 0;
+    margin: 0 0 30px;
     font-size: 26px;
     font-weight: 600;
     color: #111;
@@ -31,13 +28,16 @@
 .create-business-content section {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
+    margin-bottom: 30px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #eee;
 }
 
-.create-business-content h3 {
+.create-business-content section h3 {
     margin: 0 0 8px;
     font-size: 19px;
-    font-weight: 500;
+    font-weight: 600;
     color: #222;
 }
 
@@ -47,7 +47,7 @@
     color: #333;
 }
 
-.create-business-content input {
+.create-business-content input:not([type="checkbox"]) {
     width: 100%;
     padding: 12px 14px;
     border: 1px solid #ccc;
@@ -55,82 +55,223 @@
     box-sizing: border-box;
     font-size: 15px;
     outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.create-business-content input:focus {
+.create-business-content input:not([type="checkbox"]):focus {
     border-color: #222;
     box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.08);
 }
 
+.create-business-content input[type="file"] {
+    padding: 10px;
+    background: #fafafa;
+    cursor: pointer;
+}
+
 .business-logo-preview {
-    width: 100px;
-    height: 100px;
-    border-radius: 12px;
-    object-fit: cover;
+    display: block;
+    width: 110px;
+    height: 110px;
     margin-top: 10px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid #eee;
 }
 
 .business-item {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding: 18px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
+    gap: 12px;
+    margin-top: 10px;
+    padding: 22px;
+    background: #fafafa;
+    border: 1px solid #e8e8e8;
+    border-radius: 10px;
+    box-sizing: border-box;
 }
 
-.create-business-content button {
-    padding: 12px;
+.business-item + .business-item {
+    margin-top: 15px;
+}
+
+.add-item,
+.remove-item {
+    align-self: flex-start;
+    padding: 10px 15px;
     border: none;
     border-radius: 7px;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
     cursor: pointer;
     transition: background-color 0.2s ease;
 }
 
 .add-item {
-    background-color: #eee;
-    color: #111;
+    background: #111;
+    color: white;
 }
 
 .add-item:hover {
-    background-color: #ddd;
+    background: #333;
 }
 
 .remove-item {
-    background-color: #fff0f0;
-    color: #c00;
+    background: #eee;
+    color: #333;
 }
 
 .remove-item:hover {
-    background-color: #ffdddd;
+    background: #ddd;
 }
 
 .field-description {
     margin: 0;
+    color: #888;
+    font-size: 13px;
+}
+
+.employee-services {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+    background: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+}
+
+.employee-service-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.create-business-content .employee-service-option input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: #111;
+    cursor: pointer;
+}
+
+.employee-service-all {
+    font-weight: 600;
+}
+
+.employee-services-divider {
+    height: 1px;
+    background: #eee;
+    margin: 3px 0;
+}
+
+.working-days {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.working-day {
+    padding: 12px;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.working-day:has(.working-day-checkbox input:checked) {
+    border-color: #999;
+    background: white;
+}
+
+.working-day-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.create-business-content .working-day-checkbox input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: #111;
+    cursor: pointer;
+}
+
+.working-day-times {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.create-business-content .working-day-times input {
+    min-width: 0;
+    flex: 1;
+    padding: 9px;
+}
+
+.working-day-times span {
     color: #777;
     font-size: 13px;
 }
 
-.create-business-content .create-business-submit {
-    background-color: #111;
+.create-business-submit {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 48px;
+    margin-top: 10px;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    background: #111;
     color: white;
     font-size: 15px;
-    padding: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.create-business-content .create-business-submit:hover {
-    background-color: #333;
+.create-business-submit:hover {
+    background: #333;
+    transform: translateY(-2px);
 }
 
-.create-business-content .create-business-submit:disabled {
-    background-color: #777;
+.create-business-submit:active {
+    transform: translateY(0);
+}
+
+.create-business-submit:disabled {
+    background: #777;
     cursor: not-allowed;
+    transform: none;
 }
 
-@media (max-width: 500px) {
+
+@media (max-width: 600px) {
+    .create-business {
+        padding: 25px 15px;
+    }
+
     .create-business-content {
-        padding: 22px;
+        padding: 25px 20px;
+    }
+
+    .business-item {
+        padding: 17px;
+    }
+
+    .working-day-times {
+        gap: 7px;
+    }
+
+    .create-business-content .working-day-times input {
+        padding: 8px 5px;
+        font-size: 13px;
     }
 }

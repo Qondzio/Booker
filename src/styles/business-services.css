@@ -1,0 +1,333 @@
+
+.business-services {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+.business-services-content {
+    width: 100%;
+    max-width: 650px;
+    padding: 35px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+}
+
+.business-services-content h2 {
+    margin: 0 0 10px;
+    font-size: 26px;
+    font-weight: 600;
+    color: #111;
+}
+
+.business-services-content > p {
+    margin: 0 0 30px;
+    color: #666;
+    font-size: 14px;
+}
+
+.add-service-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.add-service-form h3,
+.business-services-list h3 {
+    margin: 0 0 12px;
+    font-size: 19px;
+    font-weight: 500;
+    color: #222;
+}
+
+.add-service-form label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+.add-service-form input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    box-sizing: border-box;
+    font-size: 15px;
+    outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.add-service-form input:focus,
+.edit-service-form input:focus {
+    border-color: #222;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, .08);
+}
+
+.add-service-form button {
+    margin-top: 15px;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    background: #111;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color .2s ease;
+}
+
+.add-service-form button:hover {
+    background: #333;
+}
+
+.add-service-form button:disabled {
+    background: #777;
+    cursor: not-allowed;
+}
+
+.business-services-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.business-service-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px;
+    border: 1px solid #e5e5e5;
+    border-radius: 9px;
+    background: white;
+}
+
+.business-service-info h4 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #222;
+}
+
+.business-service-info p {
+    margin: 0;
+    font-size: 14px;
+    color: #666;
+}
+
+.business-service-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.edit-service-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    background: white;
+    cursor: pointer;
+    transition: background-color .2s ease;
+}
+
+.edit-service-button:hover {
+    background: #f0f0f0;
+}
+
+.edit-service-button img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+.delete-service-button {
+    padding: 9px 14px;
+    border: none;
+    border-radius: 7px;
+    background: #f2f2f2;
+    color: #333;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color .2s ease, color .2s ease;
+}
+
+.delete-service-button:hover {
+    background: #dc3545;
+    color: white;
+}
+
+.edit-service-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    padding-top: 18px;
+    margin-top: 5px;
+    border-top: 1px solid #e5e5e5;
+}
+
+.edit-service-form label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+.edit-service-form input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    box-sizing: border-box;
+    font-size: 14px;
+    outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.edit-service-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.edit-service-actions button {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 7px;
+    background: #111;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color .2s ease;
+}
+
+.edit-service-actions button:hover {
+    background: #333;
+}
+
+.edit-service-actions .cancel-edit-button {
+    background: #e5e5e5;
+    color: #222;
+}
+
+.edit-service-actions .cancel-edit-button:hover {
+    background: #d5d5d5;
+}
+
+.edit-service-actions button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.service-delete-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, .45);
+}
+
+.service-delete-modal {
+    width: 100%;
+    max-width: 400px;
+    padding: 25px;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, .15);
+    box-sizing: border-box;
+}
+
+.service-delete-modal h3 {
+    margin: 0 0 12px;
+    font-size: 20px;
+    color: #111;
+}
+
+.service-delete-modal p {
+    margin: 0 0 22px;
+    color: #555;
+    font-size: 14px;
+}
+
+.service-delete-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.service-delete-actions button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 7px;
+    background: #e5e5e5;
+    color: #222;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.service-delete-actions .confirm-service-delete {
+    background: #dc3545;
+    color: white;
+}
+
+.service-delete-actions .confirm-service-delete:hover {
+    background: #bd2130;
+}
+
+.service-delete-actions button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.back-to-dashboard-button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    background: #111;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.back-to-dashboard-button:hover {
+    background: #333;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+    .business-services {
+        padding: 20px 12px;
+    }
+
+    .business-services-content {
+        padding: 22px 18px;
+    }
+
+    .business-service-item {
+        padding: 14px;
+    }
+}
